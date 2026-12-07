@@ -26,15 +26,7 @@
     "ai": {
       "root": "ai-engine",
       "framework": "fastapi",
-      "entrypoint": "app/main.py",
-      "bindings": [
-        {
-          "type": "service",
-          "service": "backend",
-          "format": "url",
-          "env": "BACKEND_API_URL"
-        }
-      ]
+      "entrypoint": "app/main.py"
     }
   },
   "rewrites": [
