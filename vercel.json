@@ -14,7 +14,7 @@
     "backend": {
       "root": "backend",
       "buildCommand": "npm run build",
-      "entrypoint": "vercel.mjs",
+      "entrypoint": "vercel.cjs",
       "bindings": [
         {
           "type": "service",

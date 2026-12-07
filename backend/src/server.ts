@@ -1,6 +1,4 @@
 import http from 'node:http';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -91,8 +89,9 @@ export async function createApp() {
 }
 
 const isMainModule =
-  process.argv[1] &&
-  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+  !process.env.VERCEL &&
+  Boolean(process.argv[1]) &&
+  /[\\/]server\.(ts|js)$/.test(process.argv[1]);
 
 if (isMainModule) {
   createApp()
