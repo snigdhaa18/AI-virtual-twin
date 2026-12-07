@@ -49,3 +49,17 @@ This repository includes a root [`render.yaml`](../render.yaml) Blueprint that d
    - `ai-virtual-twin-ai` (Python FastAPI + Scikit-learn)
    - `ai-virtual-twin-backend` (Node.js 24 Express + Socket.IO + auto-generated `JWT_SECRET`)
    - `ai-virtual-twin-frontend` (Static Vite/CesiumJS site with SPA routing and backend URL wiring)
+
+
+---
+
+## Deploying Frontend on Vercel (with Backend on Render)
+
+Because the backend (`Express + Socket.IO + SQLite`) and Python ML engine (`FastAPI + scikit-learn`) require persistent server processes, deploy the **frontend** on Vercel and point it to your deployed backend URL:
+
+1. Import `https://github.com/snigdhaa18/AI-virtual-twin` at **https://vercel.com/new**.
+2. Root `vercel.json` automatically configures `cd frontend && npm install && npm run build` and `frontend/dist` (or set **Root Directory** to `frontend`).
+3. Add Vercel Environment Variables:
+   - `VITE_API_BASE_URL` = `https://<your-render-backend>.onrender.com`
+   - `VITE_WS_URL` = `https://<your-render-backend>.onrender.com`
+4. Click **Deploy**.

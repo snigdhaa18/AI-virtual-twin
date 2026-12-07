@@ -27,7 +27,12 @@ export async function createApp() {
   const io = new SocketIOServer(server, {
     cors: {
       origin: (origin, cb) => {
-        if (!origin || allowedOrigins.includes(origin) || origin.endsWith('.onrender.com')) {
+        if (
+          !origin ||
+          allowedOrigins.includes(origin) ||
+          origin.endsWith('.onrender.com') ||
+          origin.endsWith('.vercel.app')
+        ) {
           cb(null, true);
         } else {
           cb(null, false);
@@ -45,7 +50,12 @@ export async function createApp() {
   app.use(
     cors({
       origin: (origin, cb) => {
-        if (!origin || allowedOrigins.includes(origin) || origin.endsWith('.onrender.com')) {
+        if (
+          !origin ||
+          allowedOrigins.includes(origin) ||
+          origin.endsWith('.onrender.com') ||
+          origin.endsWith('.vercel.app')
+        ) {
           cb(null, true);
         } else {
           cb(new Error('Not allowed by CORS'));
