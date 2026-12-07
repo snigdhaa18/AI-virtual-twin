@@ -1,0 +1,30 @@
+# Dependencies & Virtual Environments
+node_modules/
+**/node_modules/
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# Build Outputs
+dist/
+**/dist/
+*.tsbuildinfo
+
+# Environment Secrets
+.env
+**/.env
+!.env.example
+
+# Local Runtime Data & Uploads
+backend/data/
+backend/uploads/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Logs & OS Files
+*.log
+.DS_Store
+Thumbs.db
