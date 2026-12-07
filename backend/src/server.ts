@@ -105,3 +105,13 @@ if (isMainModule) {
       process.exit(1);
     });
 }
+
+let vercelAppPromise: ReturnType<typeof createApp> | null = null;
+
+export default async function handler(req: http.IncomingMessage, res: http.ServerResponse) {
+  if (!vercelAppPromise) {
+    vercelAppPromise = createApp();
+  }
+  const { app } = await vercelAppPromise;
+  return app(req as never, res as never);
+}

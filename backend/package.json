@@ -5,11 +5,10 @@
     "node": ">=22.14.0"
   },
   "description": "AI Virtual Twin geospatial intelligence backend (Express, Socket.IO, PostGIS/SQLite)",
-  "type": "module",
   "main": "dist/server.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "build": "tsc && esbuild src/vercel.ts --bundle --platform=node --format=cjs --packages=external --outfile=dist/vercel.cjs",
+    "build": "tsc",
     "start": "node dist/server.js",
     "test": "node --test tests/*.test.mjs"
   },
