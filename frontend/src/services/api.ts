@@ -11,7 +11,14 @@ import type {
   WeatherTelemetry,
 } from '../types/geospatial';
 
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:4000';
+function resolveBaseUrl(raw: string | undefined, fallback: string): string {
+  const v = (raw || fallback).trim().replace(/\/+$/, '');
+  if (v.startsWith('http://') || v.startsWith('https://')) return v;
+  return `https://${v}`;
+}
+
+export const API_BASE_URL = resolveBaseUrl(import.meta.env.VITE_API_BASE_URL, 'http://localhost:4000');
+export const WS_URL = resolveBaseUrl(import.meta.env.VITE_WS_URL, API_BASE_URL);
 
 let authToken: string | null = localStorage.getItem('avt_token');
 

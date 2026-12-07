@@ -7,7 +7,13 @@ from __future__ import annotations
 import os
 import httpx
 
-BACKEND_URL = os.getenv("BACKEND_API_URL", "http://localhost:4000")
+_raw_backend = os.getenv("BACKEND_API_URL", "http://localhost:4000").strip().rstrip("/")
+if _raw_backend.startswith(("http://", "https://")):
+    BACKEND_URL = _raw_backend
+elif "localhost" in _raw_backend or "127.0.0.1" in _raw_backend or ":" in _raw_backend:
+    BACKEND_URL = f"http://{_raw_backend}"
+else:
+    BACKEND_URL = f"https://{_raw_backend}"
 
 
 async def search_locations(query: str, lat: float, lon: float, limit: int = 5) -> dict:

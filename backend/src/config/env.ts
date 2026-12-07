@@ -7,11 +7,20 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.resolve(__dirname, '../../../.env') });
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
+function normalizeServiceUrl(raw: string, fallback: string): string {
+  const val = (raw || fallback).trim().replace(/\/+$/, '');
+  if (val.startsWith('http://') || val.startsWith('https://')) return val;
+  if (val.includes('localhost') || val.includes('127.0.0.1') || val.includes(':')) {
+    return `http://${val}`;
+  }
+  return `https://${val}`;
+}
+
 export const env = {
   port: Number(process.env.PORT || 4000),
   nodeEnv: process.env.NODE_ENV || 'development',
-  frontendUrl: process.env.FRONTEND_URL || 'http://localhost:5173',
-  aiEngineUrl: process.env.AI_ENGINE_URL || 'http://localhost:8000',
+  frontendUrl: normalizeServiceUrl(process.env.FRONTEND_URL || '', 'http://localhost:5173'),
+  aiEngineUrl: normalizeServiceUrl(process.env.AI_ENGINE_URL || '', 'http://localhost:8000'),
   jwtSecret: process.env.JWT_SECRET || 'dev-only-change-in-production-ai-virtual-twin-secret',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
   databaseUrl: process.env.DATABASE_URL || '',

@@ -1,6 +1,9 @@
 {
   "name": "ai-virtual-twin-backend",
   "version": "1.0.0",
+  "engines": {
+    "node": ">=22.14.0"
+  },
   "description": "AI Virtual Twin geospatial intelligence backend (Express, Socket.IO, PostGIS/SQLite)",
   "type": "module",
   "main": "dist/server.js",

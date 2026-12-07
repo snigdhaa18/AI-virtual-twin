@@ -18,9 +18,21 @@ export async function createApp() {
 
   const app = express();
   const server = http.createServer(app);
+  const allowedOrigins = [
+    env.frontendUrl,
+    'http://localhost:5173',
+    'http://127.0.0.1:5173',
+  ];
+
   const io = new SocketIOServer(server, {
     cors: {
-      origin: env.frontendUrl,
+      origin: (origin, cb) => {
+        if (!origin || allowedOrigins.includes(origin) || origin.endsWith('.onrender.com')) {
+          cb(null, true);
+        } else {
+          cb(null, false);
+        }
+      },
       methods: ['GET', 'POST', 'PATCH'],
     },
   });
@@ -32,7 +44,13 @@ export async function createApp() {
   );
   app.use(
     cors({
-      origin: [env.frontendUrl, 'http://localhost:5173', 'http://127.0.0.1:5173'],
+      origin: (origin, cb) => {
+        if (!origin || allowedOrigins.includes(origin) || origin.endsWith('.onrender.com')) {
+          cb(null, true);
+        } else {
+          cb(new Error('Not allowed by CORS'));
+        }
+      },
       credentials: true,
     })
   );

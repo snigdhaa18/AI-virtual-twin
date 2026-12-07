@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { io } from 'socket.io-client';
-import { api, API_BASE_URL, getAuthToken } from './services/api';
+import { api, API_BASE_URL, getAuthToken, WS_URL } from './services/api';
 import type {
   ActiveLayers,
   AuthUser,
@@ -189,7 +189,7 @@ export function App() {
     refreshReports();
     api.getSimulations().then((s) => setSavedSimulations(s.simulations)).catch(() => {});
 
-    const socket = io(import.meta.env.VITE_WS_URL || API_BASE_URL, {
+    const socket = io(WS_URL, {
       transports: ['websocket', 'polling'],
     });
     socket.on('report:created', (rep: CitizenReport) => {

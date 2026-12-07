@@ -35,3 +35,17 @@ Services started:
 - `backend`: Express + Socket.IO API (`:4000`)
 - `ai-engine`: Python FastAPI + Scikit-learn (`:8000`)
 - `frontend`: Vite React + CesiumJS (`:5173`)
+
+
+---
+
+## Deploying to Render (Blueprint)
+
+This repository includes a root [`render.yaml`](../render.yaml) Blueprint that deploys all three services (`ai-virtual-twin-ai`, `ai-virtual-twin-backend`, and `ai-virtual-twin-frontend`) on Render:
+
+1. Open: `https://dashboard.render.com/blueprint/new?repo=https://github.com/snigdhaa18/AI-virtual-twin`
+2. Select a Blueprint name (e.g. `ai-virtual-twin`) and click **Apply**.
+3. Render provisions:
+   - `ai-virtual-twin-ai` (Python FastAPI + Scikit-learn)
+   - `ai-virtual-twin-backend` (Node.js 24 Express + Socket.IO + auto-generated `JWT_SECRET`)
+   - `ai-virtual-twin-frontend` (Static Vite/CesiumJS site with SPA routing and backend URL wiring)

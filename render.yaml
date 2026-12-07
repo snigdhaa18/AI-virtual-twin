@@ -1,0 +1,71 @@
+# Render Blueprint for AI Virtual Twin
+# Deploy directly from GitHub: https://dashboard.render.com/blueprint/new?repo=https://github.com/snigdhaa18/AI-virtual-twin
+
+services:
+  # 1. Python FastAPI AI & Scikit-learn ML Engine
+  - type: web
+    name: ai-virtual-twin-ai
+    runtime: python
+    rootDir: ai-engine
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: BACKEND_API_URL
+        fromService:
+          type: web
+          name: ai-virtual-twin-backend
+          property: host
+
+  # 2. Node.js Express + Socket.IO Geospatial Backend
+  - type: web
+    name: ai-virtual-twin-backend
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: AI_ENGINE_URL
+        fromService:
+          type: web
+          name: ai-virtual-twin-ai
+          property: host
+      - key: FRONTEND_URL
+        fromService:
+          type: web
+          name: ai-virtual-twin-frontend
+          property: host
+      - key: NOMINATIM_USER_AGENT
+        value: AIVirtualTwin/1.0 (https://github.com/snigdhaa18/AI-virtual-twin)
+
+  # 3. React + Vite + CesiumJS Static Frontend
+  - type: web
+    name: ai-virtual-twin-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE_URL
+        fromService:
+          type: web
+          name: ai-virtual-twin-backend
+          property: host
+      - key: VITE_WS_URL
+        fromService:
+          type: web
+          name: ai-virtual-twin-backend
+          property: host
