@@ -1,5 +1,6 @@
 import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
@@ -8,8 +9,13 @@ import { Pool } from 'pg';
 import { env } from '../config/env.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const dataDir = path.resolve(__dirname, '../../data');
-const uploadsDir = path.resolve(__dirname, '../../uploads');
+const isReadOnlyRuntime = Boolean(process.env.VERCEL);
+const dataDir = isReadOnlyRuntime
+  ? path.join(os.tmpdir(), 'avt-data')
+  : path.resolve(__dirname, '../../data');
+export const uploadsDir = isReadOnlyRuntime
+  ? path.join(os.tmpdir(), 'avt-uploads')
+  : path.resolve(__dirname, '../../uploads');
 
 if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
 if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });

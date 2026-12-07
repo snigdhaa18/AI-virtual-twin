@@ -7,11 +7,8 @@ import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import { Server as SocketIOServer } from 'socket.io';
 import { env } from './config/env.js';
-import { initializeDatabase } from './db/database.js';
+import { initializeDatabase, uploadsDir } from './db/database.js';
 import { createApiRouter } from './routes/api.js';
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const uploadsDir = path.resolve(__dirname, '../uploads');
 
 export async function createApp() {
   await initializeDatabase();

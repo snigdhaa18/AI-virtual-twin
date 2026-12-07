@@ -6,7 +6,7 @@ import bcrypt from 'bcryptjs';
 import multer from 'multer';
 import { z } from 'zod';
 import type { Server as SocketIOServer } from 'socket.io';
-import { db, activeDbMode } from '../db/database.js';
+import { db, activeDbMode, uploadsDir } from '../db/database.js';
 import { env } from '../config/env.js';
 import {
   optionalAuth,
@@ -32,9 +32,6 @@ import {
   runTrafficIncreaseSimulation,
 } from '../services/simulationService.js';
 import { haversineDistanceMeters, isValidCoordinate } from '../utils/geo.js';
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const uploadsDir = path.resolve(__dirname, '../../uploads');
 
 const storage = multer.diskStorage({
   destination: (_req, _file, cb) => cb(null, uploadsDir),

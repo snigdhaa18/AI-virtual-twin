@@ -189,6 +189,8 @@ export function App() {
     refreshReports();
     api.getSimulations().then((s) => setSavedSimulations(s.simulations)).catch(() => {});
 
+    if (!WS_URL) return;
+
     const socket = io(WS_URL, {
       transports: ['websocket', 'polling'],
     });
